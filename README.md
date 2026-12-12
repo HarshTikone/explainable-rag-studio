@@ -1,8 +1,6 @@
 # Explainable RAG Studio
 
-> **An end-to-end, recruiter-ready Retrieval-Augmented Generation (RAG) system with explainability, evaluation, and latency observability.**
-
-This project demonstrates how to build a **production-style RAG Document Q&A system** using modern NLP techniques. It is designed not only to *work*, but to clearly **explain every step of the RAG pipeline** to recruiters, clients, or non-technical stakeholders through an interactive UI.
+A document Q&A system that answers only from retrieved evidence. It combines BM25 and dense retrieval with Reciprocal Rank Fusion and cross-encoder reranking, binds every claim to a citation, and runs an NLI check that removes unsupported claims and abstains when the documents don't contain the answer. An interactive UI shows each step of the pipeline, from chunking and retrieval to verification and evaluation.
 
 ## Live public demo
 
@@ -19,7 +17,7 @@ The public navigation contains only Home, What is RAG, Ask & Explain, and read-o
 
 ---
 
-## 🎥 Demo Video
+## Demo video
 
 ▶️ **Project Walkthrough (3–5 min):**
 [Watch the walkthrough (3-5 min)](https://app.govideolink.com/videos/0DSg0V06vaOuG9vvYxpv/?utm_source=direct&utm_medium=invite_link)
@@ -32,11 +30,10 @@ This short demo walks through:
 * Embedding visualization (UMAP)
 * Evaluation and latency dashboard
 
-> 📌 *Tip for reviewers:* Watch this video first to understand the system end-to-end in minutes.
 
 ---
 
-## 🚀 What This Project Does
+## What This Project Does
 
 * Upload PDF, scanned PDF, DOCX, Markdown, HTML, and TXT documents
 * Preserve headings and tables with **parent-child contextual chunking**
@@ -58,7 +55,7 @@ This mirrors how real-world RAG systems are built and evaluated in industry.
 
 ---
 
-## 🧠 Why RAG?
+## Why RAG?
 
 Large Language Models (LLMs) are powerful, but they **hallucinate** when asked about private or unseen data. RAG solves this by:
 
@@ -70,7 +67,7 @@ This system enforces grounding and provides citations so answers are **verifiabl
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```
 PDF Documents
@@ -105,16 +102,16 @@ Supported claims + evidence + metrics
 
 ---
 
-## 🖥️ User Interface (Streamlit)
+## User Interface (Streamlit)
 
 The full profile includes a **multi-page interactive Streamlit app**. The hosted public profile exposes only the four visitor-facing pages described above.
 
-### 1️⃣ What is RAG?
+### What is RAG?
 
 * Client-friendly explanation of LLMs and hallucinations
 * Step-by-step overview of the RAG pipeline
 
-### 2️⃣ Ingest & Index
+### Ingest & Index
 
 * Upload structured documents or load the public benchmark corpus
 * Configure parent/child chunking and optional cached Groq context
@@ -122,7 +119,7 @@ The full profile includes a **multi-page interactive Streamlit app**. The hosted
 * Preview heading paths, tables, contextual prefixes, and stable chunk IDs
 * Soft-delete documents with immediate dense and lexical index propagation
 
-### 3️⃣ Ask & Explain
+### Ask & Explain
 
 * Ask natural language questions
 * View retrieved chunks and similarity scores
@@ -130,23 +127,23 @@ The full profile includes a **multi-page interactive Streamlit app**. The hosted
 * Inspect accepted and removed claims, evidence scores, conflicts, and strict abstentions
 * Answers contain only claim-bound verified citations
 
-### 4️⃣ Embedding Explorer
+### Embedding Explorer
 
 * 2D visualization of chunk embeddings using **UMAP**
 * Shows semantic clustering of document content
 
-### 5️⃣ Evaluation
+### Evaluation
 
 * Upload a JSON evaluation set
 * Measure accuracy automatically
 * Inspect failure cases
 
-### 6️⃣ Latency Dashboard
+### Latency Dashboard
 
 * Track retrieval time, generation time, total latency
 * View performance trends across queries
 
-### 7️⃣ Grounding Review
+### Grounding Review
 
 * Resolve disputed and low-confidence claim/evidence cases
 * Compare cited and conflicting passages
@@ -154,7 +151,7 @@ The full profile includes a **multi-page interactive Streamlit app**. The hosted
 
 ---
 
-## 📊 Evaluation Methodology
+## Evaluation Methodology
 
 > The advanced implementation roadmap is maintained in [docs/ADVANCED_BUILD_PLAN.md](docs/ADVANCED_BUILD_PLAN.md).
 
@@ -208,7 +205,7 @@ Evaluation results are saved to disk and displayed in the UI.
 
 ---
 
-## ⚡ Performance & Latency
+## Performance & Latency
 
 For every query, the system logs:
 
@@ -228,7 +225,7 @@ This allows comparison between:
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 **Backend / ML**
 
@@ -253,7 +250,7 @@ This allows comparison between:
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 rag-studio/
@@ -293,7 +290,7 @@ rag-studio/
 
 ---
 
-## ▶️ How to Run Locally
+## How to Run Locally
 
 ```bash
 # Create virtual environment
@@ -345,7 +342,7 @@ Select `app/Home.py` as the entry point and add `GROQ_API_KEY` in the app's secr
 
 ---
 
-## 🔐 Security & Best Practices
+## Security & Best Practices
 
 * `.env` is gitignored (API keys never committed)
 * FAISS index is built locally (not stored in repo)
@@ -355,20 +352,7 @@ Select `app/Home.py` as the entry point and add `GROQ_API_KEY` in the app's secr
 
 ---
 
-## 💼 Why This Project Matters
-
-This project demonstrates:
-
-* Deep understanding of **RAG architectures**
-* Strong **ML engineering discipline** (evaluation, latency, explainability)
-* Ability to **explain complex systems clearly**
-* Production-minded design with graceful fallbacks
-
-It is intentionally built to be **interview-demo ready**.
-
----
-
-## 📌 Future Improvements
+## Future Improvements
 
 * Calibrated domain-specific claim-verifier training
 * LLM-as-judge evaluation
