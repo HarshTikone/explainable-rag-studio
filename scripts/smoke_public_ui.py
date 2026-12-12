@@ -47,8 +47,12 @@ def main() -> None:
             if not any(item.label == "Your question" for item in app.text_area):
                 raise AssertionError("Ask & Explain did not render its question input.")
             question = next(item for item in app.text_area if item.label == "Your question")
-            run_button = next(item for item in app.button if item.label == "Run grounded query")
             question.set_value("How long are Aegis audit events retained?")
+            # Rerun first, as a browser does after typing: the run button stays
+            # disabled until the question has a value, and Streamlit >= 1.66
+            # refuses clicks on disabled widgets in AppTest.
+            app.run(timeout=30)
+            run_button = next(item for item in app.button if item.label == "Run grounded query")
             run_button.click()
             app.run(timeout=30)
             _require_clean(app, "Ask & Explain query")
